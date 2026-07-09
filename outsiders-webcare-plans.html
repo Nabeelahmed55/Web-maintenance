@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Care Plans · Outsiders Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --field:#EAE8DB;
+    --panel:#F7F6ED;
+    --ink:#20261C;
+    --ink-soft:#4A5140;
+    --line:#C8C4AE;
+    --blaze:#E4570F;
+    --blaze-deep:#B84208;
+    --olive:#5F674A;
+    --disp:"Barlow Condensed",sans-serif;
+    --body:"IBM Plex Sans",sans-serif;
+    --mono:"IBM Plex Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--field);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:15px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- top bar ---------- */
+  .topbar{border-bottom:2px solid var(--ink);background:var(--field);position:relative;z-index:2}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .wordmark{font-family:var(--disp);font-weight:700;font-size:22px;letter-spacing:.06em;text-transform:uppercase}
+  .wordmark em{font-style:normal;color:var(--blaze)}
+  .topmeta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-soft);text-transform:uppercase}
+  @media(max-width:560px){.topmeta{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:2px solid var(--ink)}
+  .hero .wrap{position:relative;z-index:1;padding-top:72px;padding-bottom:56px}
+  .topo{position:absolute;inset:0;z-index:0;opacity:.5;pointer-events:none}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--blaze-deep);margin-bottom:18px}
+  .hero h1{
+    font-family:var(--disp);font-weight:700;text-transform:uppercase;
+    font-size:clamp(44px,7.2vw,84px);line-height:.95;letter-spacing:.005em;max-width:14ch;
+  }
+  .hero h1 .accent{color:var(--blaze)}
+  .hero .sub{max-width:56ch;margin-top:20px;font-size:16.5px;color:var(--ink-soft)}
+  .statstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border:2px solid var(--ink);background:var(--panel);box-shadow:5px 5px 0 var(--ink)}
+  .stat{padding:18px 20px;border-right:2px solid var(--ink)}
+  .stat:last-child{border-right:none}
+  .stat b{display:block;font-family:var(--mono);font-weight:600;font-size:22px;letter-spacing:-.01em}
+  .stat span{font-size:12.5px;color:var(--ink-soft)}
+  @media(max-width:720px){
+    .statstrip{grid-template-columns:1fr}
+    .stat{border-right:none;border-bottom:2px solid var(--ink)}
+    .stat:last-child{border-bottom:none}
+  }
+
+  /* ---------- sections ---------- */
+  section.block{padding:72px 0 12px}
+  .sechead{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--blaze-deep)}
+  .sechead h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(32px,4.6vw,48px);line-height:1}
+  .secnote{color:var(--ink-soft);max-width:64ch;margin-bottom:36px}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;gap:26px}
+  .grid.two{grid-template-columns:repeat(2,1fr);max-width:880px}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:960px){.grid.three{grid-template-columns:1fr;max-width:560px}}
+  @media(max-width:760px){.grid.two{grid-template-columns:1fr;max-width:560px}}
+
+  .card{
+    position:relative;background:var(--panel);border:2px solid var(--ink);
+    box-shadow:6px 6px 0 rgba(32,38,28,.9);
+    padding:26px 24px 24px;display:flex;flex-direction:column;
+    transition:transform .15s ease;
+  }
+  .card:hover{transform:translate(-2px,-2px)}
+  @media(prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}}
+
+  .badge{
+    position:absolute;top:-13px;left:22px;background:var(--blaze);color:#fff;
+    font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    padding:4px 10px;border:2px solid var(--ink);
+  }
+  .card.popular{border-color:var(--blaze-deep);box-shadow:6px 6px 0 var(--blaze-deep)}
+
+  .cardtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .peaks{display:flex;gap:4px}
+  .peaks svg{display:block}
+  .tiertag{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink-soft);text-transform:uppercase}
+
+  .card h3{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:30px;line-height:1;letter-spacing:.01em}
+  .forline{font-size:13.5px;color:var(--ink-soft);margin-top:6px;min-height:2.6em}
+  .price{display:flex;align-items:baseline;gap:6px;margin-top:14px}
+  .price .amount{font-family:var(--mono);font-weight:600;font-size:40px;letter-spacing:-.02em}
+  .price .per{font-family:var(--mono);font-size:13px;color:var(--ink-soft)}
+  .meta{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-soft);border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);
+    padding:9px 0;margin:16px 0 18px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  }
+
+  .lists{flex:1}
+  .lists h4{
+    font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    margin:14px 0 8px;color:var(--olive);
+  }
+  .lists h4.exh{color:var(--ink-soft)}
+  ul.inc,ul.exc{list-style:none}
+  ul.inc li,ul.exc li{position:relative;padding:3px 0 3px 22px;font-size:13.8px}
+  ul.inc li::before{
+    content:"";position:absolute;left:1px;top:9px;width:10px;height:6px;
+    border-left:2.5px solid var(--blaze);border-bottom:2.5px solid var(--blaze);transform:rotate(-45deg);
+  }
+  ul.inc li.carry{font-weight:600}
+  ul.inc li.carry::before{border-color:var(--olive)}
+  ul.exc li{color:var(--ink-soft)}
+  ul.exc li::before{
+    content:"\00d7";position:absolute;left:2px;top:2px;font-family:var(--mono);
+    font-size:14px;color:var(--blaze-deep);opacity:.75;
+  }
+
+  .btn{
+    display:block;text-align:center;text-decoration:none;margin-top:20px;
+    font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:17px;
+    color:var(--ink);background:transparent;border:2px solid var(--ink);padding:11px 12px;
+    transition:background .12s ease,color .12s ease;
+  }
+  .btn:hover{background:var(--ink);color:var(--field)}
+  .btn.solid{background:var(--blaze);border-color:var(--ink);color:#fff}
+  .btn.solid:hover{background:var(--blaze-deep)}
+
+  /* ---------- summit dark card ---------- */
+  .card.summit{background:var(--ink);color:#EDECe2;border-color:var(--ink);box-shadow:6px 6px 0 var(--blaze)}
+  .card.summit .tiertag,.card.summit .forline,.card.summit .price .per,.card.summit ul.exc li{color:#B9BCA8}
+  .card.summit .meta{color:#B9BCA8;border-color:#3A4232}
+  .card.summit .lists h4{color:#C8CDB4}
+  .card.summit .lists h4.exh{color:#9A9E8B}
+  .card.summit ul.inc li::before{border-color:var(--blaze)}
+  .card.summit ul.inc li.carry::before{border-color:#C8CDB4}
+  .card.summit .btn{border-color:#EDECe2;color:#EDECe2}
+  .card.summit .btn:hover{background:var(--blaze);border-color:var(--blaze);color:#fff}
+  .card.summit .badge{background:var(--blaze);border-color:var(--field)}
+
+  /* ---------- universal strip ---------- */
+  .universal{margin-top:64px;border:2px solid var(--ink);background:var(--panel);box-shadow:6px 6px 0 rgba(32,38,28,.9)}
+  .universal .inner{display:grid;grid-template-columns:auto 1fr;gap:0}
+  .universal .label{
+    background:var(--olive);color:#F3F2E6;font-family:var(--disp);font-weight:700;text-transform:uppercase;
+    font-size:20px;letter-spacing:.05em;padding:22px;display:flex;align-items:center;border-right:2px solid var(--ink);
+    writing-mode:horizontal-tb;max-width:220px;
+  }
+  .universal ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:2px 28px;padding:20px 26px}
+  .universal li{position:relative;padding:5px 0 5px 22px;font-size:14px}
+  .universal li::before{content:"";position:absolute;left:1px;top:12px;width:10px;height:6px;border-left:2.5px solid var(--blaze);border-bottom:2.5px solid var(--blaze);transform:rotate(-45deg)}
+  @media(max-width:760px){
+    .universal .inner{grid-template-columns:1fr}
+    .universal .label{border-right:none;border-bottom:2px solid var(--ink);max-width:none;padding:14px 22px}
+    .universal ul{grid-template-columns:1fr}
+  }
+
+  /* ---------- fine print ---------- */
+  .fineprint{margin-top:64px;padding-bottom:8px}
+  .fineprint h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(26px,3.6vw,36px);margin-bottom:22px}
+  .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:860px){.rules{grid-template-columns:1fr}}
+  .rule{border-top:2px solid var(--ink);padding-top:14px}
+  .rule b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;color:var(--blaze-deep)}
+  .rule p{font-size:13.8px;color:var(--ink-soft)}
+  .rule p strong{color:var(--ink)}
+
+  /* ---------- cta ---------- */
+  .cta{margin-top:80px;background:var(--ink);color:#EDECe2;border-top:2px solid var(--ink)}
+  .cta .wrap{padding:64px 24px;display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:center}
+  @media(max-width:820px){.cta .wrap{grid-template-columns:1fr}}
+  .cta h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(34px,5vw,54px);line-height:.98}
+  .cta h2 .accent{color:var(--blaze)}
+  .cta p{margin-top:14px;color:#B9BCA8;max-width:52ch}
+  .cta .btn{background:var(--blaze);border-color:var(--blaze);color:#fff;font-size:19px;padding:14px}
+  .cta .btn:hover{background:var(--blaze-deep);border-color:var(--blaze-deep)}
+  .cta .mono-note{margin-top:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:#8E927E;text-transform:uppercase;text-align:center}
+
+  footer{background:var(--ink);color:#8E927E;border-top:1px solid #3A4232}
+  footer .wrap{padding:18px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}
+
+  /* ---------- print ---------- */
+  @media print{
+    body{background:#fff}
+    .card,.statstrip,.universal{box-shadow:none}
+    .btn,.cta,.topo{display:none}
+    section.block{padding:28px 0 0}
+    .card{break-inside:avoid;margin-bottom:14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="wordmark">Outsiders<em>&nbsp;Media</em></div>
+    <div class="topmeta">Website Care Plans &middot; 2026</div>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="topo" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#C8C4AE" stroke-width="1.4">
+      <path d="M-40 430 C 180 340, 320 470, 560 400 S 980 300, 1240 380"/>
+      <path d="M-40 370 C 200 280, 360 420, 600 340 S 1000 240, 1240 320"/>
+      <path d="M-40 300 C 220 220, 400 360, 640 280 S 1020 180, 1240 260"/>
+      <path d="M-40 230 C 240 160, 440 300, 680 220 S 1040 120, 1240 200"/>
+      <path d="M-40 160 C 260 100, 480 240, 720 160 S 1060 60, 1240 140"/>
+      <path d="M-40 90 C 280 40, 520 180, 760 100 S 1080 0, 1240 80"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">Monthly Website Care Plans</div>
+    <h1>Downtime is expensive.<br><span class="accent">Prevention isn&rsquo;t.</span></h1>
+    <p class="sub">Straightforward monthly care plans for WordPress, Wix, and Shopify stores. Built for off-road brands, outdoor retailers, and shops that can&rsquo;t afford a dead website. Pick your platform, pick your tier, and we handle the rest.</p>
+    <div class="statstrip">
+      <div class="stat"><b>From $99/mo</b><span>Protection starts at less than the cost of one lost order</span></div>
+      <div class="stat"><b>10&times;</b><span>What emergency recovery typically costs vs. staying protected</span></div>
+      <div class="stat"><b>24/7</b><span>Uptime and security monitoring on every plan, every tier</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ================= WORDPRESS / WIX ================= -->
+  <section class="block" id="wordpress-wix">
+    <div class="sechead">
+      <span class="kicker">Platform 01</span>
+      <h2>WordPress + Wix</h2>
+    </div>
+    <p class="secnote">For business sites, service pages, and lead-gen builds. Two tiers: a safety net for stable sites, and full cover for sites that publish, change, and get targeted.</p>
+
+    <div class="grid two">
+
+      <!-- WP Tier 1 -->
+      <article class="card">
+        <div class="cardtop">
+          <span class="peaks" aria-hidden="true">
+            <svg width="16" height="13" viewBox="0 0 16 13"><path d="M8 0 16 13 0 13Z" fill="#E4570F"/></svg>
+            <svg width="16" height="13" viewBox="0 0 16 13"><path d="M8 1.5 14.5 12 1.5 12Z" fill="none" stroke="#8E927E" stroke-width="1.6"/></svg>
+          </span>
+          <span class="tiertag">Tier 01 / 02</span>
+        </div>
+        <h3>Trail Starter</h3>
+        <p class="forline">Light-touch cover for stable, established sites that just need a safety net.</p>
+        <div class="price"><span class="amount">$99</span><span class="per">/mo</span></div>
+        <div class="meta"><span>2 hrs / mo</span><span>Response 48&ndash;72h</span></div>
+        <div class="lists">
+          <h4>Included</h4>
+          <ul class="inc">
+            <li>Weekly cloud backups</li>
+            <li>Core, plugin &amp; theme updates</li>
+            <li>Uptime monitoring with alerts</li>
+            <li>Malware &amp; security scanning</li>
+            <li>Broken links, text &amp; image fixes</li>
+            <li>Form, button &amp; menu edits</li>
+            <li>Monthly update log</li>
+          </ul>
+          <h4 class="exh">Not included</h4>
+          <ul class="exc">
+            <li>Hack cleanup &amp; malware removal (billed at member rate)</li>
+            <li>Design changes or new pages</li>
+            <li>WooCommerce / product work</li>
+            <li>Speed optimization</li>
+            <li>SEO, content writing, ads</li>
+          </ul>
+        </div>
+        <a class="btn" href="#contact">Get started</a>
+      </article>
+
+      <!-- WP Tier 2 -->
+      <article class="card popular">
+        <span class="badge">Most Popular</span>
+        <div class="cardtop">
+          <span class="peaks" aria-hidden="true">
+            <svg width="16" height="13" viewBox="0 0 16 13"><path d="M8 0 16 13 0 13Z" fill="#E4570F"/></svg>
+            <svg width="16" height="13" viewBox="0 0 16 13"><path d="M8 0 16 13 0 13Z" fill="#E4570F"/></svg>
+          </span>
+          <span class="tiertag">Tier 02 / 02</span>
+        </div>
+        <h3>Base Camp</h3>
+        <p class="forline">Full protection for active sites that publish often and can&rsquo;t risk a hack.</p>
+        <div class="price"><span class="amount">$249</span><span class="per">/mo</span></div>
+        <div class="meta"><span>5 hrs / mo</span><span>Priority 24&ndash;48h</span></div>
+        <div class="lists">
+          <h4>Included</h4>
+          <ul class="inc">
+            <li class="carry">Everything in Trail Starter, plus:</li>
+            <li>Daily backups, 30-day restore points</li>
+            <li>Hack cleanup &amp; malware removal included</li>
+            <li>Security hardening: firewall, login protection, spam control</li>
+            <li>Blog uploads, page edits &amp; banners</li>
+            <li>Design tweaks &amp; layout changes</li>
+            <li>Quarterly speed &amp; performance check</li>
+            <li>Monthly site health report</li>
+          </ul>
+          <h4 class="exh">Not included</h4>
+          <ul class="exc">
+            <li>Full redesigns or new site builds (quoted)</li>
+            <li>Custom plugin / feature development (quoted)</li>
+            <li>SEO &amp; content marketing</li>
+            <li>Paid ads management</li>
+          </ul>
+        </div>
+        <a class="btn solid" href="#contact">Get started</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= SHOPIFY ================= -->
+  <section class="block" id="shopify">
+    <div class="sechead">
+      <span class="kicker">Platform 02</span>
+      <h2>Shopify</h2>
+    </div>
+    <p class="secnote">For stores that move product. Three tiers that climb with your catalog. SEMA and ASAP Network feed cover and custom app hosting start at Base Camp.</p>
+
+    <div class="grid three">
+
+      <!-- Shopify Tier 1 -->
+      <article class="card">
+        <div class="cardtop">
+          <span class="peaks" aria-hidden="true">
+            <svg width="16" height="13" viewBox="0 0 16 13"><path d="M8 0 16 13 0 13Z" fill="#E4570F"/></svg>
+            <svg width="16" height="13" viewBox="0 0 16 13"><path d="M8 1.5 14.5 12 1.5 12Z" fill="none" stroke="#8E927E" stroke-width="1.6"/></svg>
+            <svg width="16" height="13" viewBox="0 0 16 13"><path d="M8 1.5 14.5 12 1.5 12Z" fill="none" stroke="#8E927E" stroke-width="1.6"/></svg>
+          </span>
+          <span class="tiertag">Tier 01 / 03</span>
+        </div>
+        <h3>Trail Starter</h3>
+        <p class="forline">Essential upkeep for small stores with a settled catalog.</p>
+        <div class="price"><span class="amount">$149</span><span class="per">/mo</span></div>
+        <div class="meta"><span>3 hrs / mo</span><span>Response 48&ndash;72h</span></div>
+        <div class="lists">
+          <h4>Included</h4>
+          <ul class="inc">
+            <li>Theme &amp; app updates, compatibility checks</li>
+            <li>Weekly store backups</li>
+            <li>Daily store monitoring: uptime &amp; checkout</li>
+            <li>Up to 50 product uploads or edits / mo</li>
+            <li>Price, stock &amp; collection edits</li>
+            <li>Links, images, text &amp; banner fixes</li>
+            <li>Monthly update log</li>
+          </ul>
+          <h4 class="exh">Not included</h4>
+          <ul class="exc">
+            <li>Bulk CSV imports</li>
+            <li>Variant / SKU-level catalog management</li>
+            <li>SEMA / ASAP feed monitoring</li>
+            <li>Custom app support or hosting</li>
+            <li>Design &amp; conversion changes</li>
+          </ul>
+        </div>
+        <a class="btn" href="#contact">Get started</a>
+      </article>
+
+      <!-- Shopify Tier 2 -->
+      <article class="card popular">
+        <span class="badge">Most Popular</span>
+        <div class="cardtop">
+          <span class="peaks" aria-hidden="true">
+            <svg width="16" height="13" viewBox="0 0 16 13"><path d="M8 0 16 13 0 13Z" fill="#E4570F"/></svg>
+            <svg width="16" height="13" viewBox="0 0 16 13"><path d="M8 0 16 13 0 13Z" fill="#E4570F"/></svg>
+            <svg width="16" height="13" viewBox="0 0 16 13"><path d="M8 1.5 14.5 12 1.5 12Z" fill="none" stroke="#8E927E" stroke-width="1.6"/></svg>
+          </span>
+          <span class="tiertag">Tier 02 / 03</span>
+        </div>
+        <h3>Base Camp</h3>
+        <p class="forline">Full store management for growing brands that move product every week.</p>
+        <div class="price"><span class="amount">$299</span><span class="per">/mo</span></div>
+        <div class="meta"><span>6 hrs / mo</span><span>Priority 24&ndash;48h</span></div>
+        <div class="lists">
+          <h4>Included</h4>
+          <ul class="inc">
+            <li class="carry">Everything in Trail Starter, plus:</li>
+            <li>Daily store backups</li>
+            <li>Up to 200 products / mo with variants, SKUs &amp; tags</li>
+            <li>SEMA / ASAP catalog feed monitoring: sync checks &amp; broken SKU alerts</li>
+            <li>Custom app hosting &amp; maintenance included</li>
+            <li>Bulk CSV imports, price &amp; inventory updates</li>
+            <li>Collections, sale events, discounts &amp; promos</li>
+            <li>Quarterly speed optimization</li>
+            <li>Monthly store health report</li>
+          </ul>
+          <h4 class="exh">Not included</h4>
+          <ul class="exc">
+            <li>Unlimited product updates</li>
+            <li>Same-day emergency response</li>
+            <li>Monthly strategy call</li>
+            <li>New feature / custom app development (quoted)</li>
+          </ul>
+        </div>
+        <a class="btn solid" href="#contact">Get started</a>
+      </article>
+
+      <!-- Shopify Tier 3 -->
+      <article class="card summit">
+        <span class="badge">Built for 20K+ SKUs</span>
+        <div class="cardtop">
+          <span class="peaks" aria-hidden="true">
+            <svg width="16" height="13" viewBox="0 0 16 13"><path d="M8 0 16 13 0 13Z" fill="#E4570F"/></svg>
+            <svg width="16" height="13" viewBox="0 0 16 13"><path d="M8 0 16 13 0 13Z" fill="#E4570F"/></svg>
+            <svg width="16" height="13" viewBox="0 0 16 13"><path d="M8 0 16 13 0 13Z" fill="#E4570F"/></svg>
+          </span>
+          <span class="tiertag">Tier 03 / 03</span>
+        </div>
+        <h3>Summit Pro</h3>
+        <p class="forline">For high-volume stores where the catalog never sits still.</p>
+        <div class="price"><span class="amount">$549</span><span class="per">/mo</span></div>
+        <div class="meta"><span>12 hrs / mo</span><span>Same-day response</span></div>
+        <div class="lists">
+          <h4>Included</h4>
+          <ul class="inc">
+            <li class="carry">Everything in Base Camp, plus:</li>
+            <li>Unlimited product updates, live within hours</li>
+            <li>Deep catalog audits: fitment &amp; pricing accuracy checks</li>
+            <li>Monthly catalog error report</li>
+            <li>Metafields, advanced variants &amp; B2B pricing tiers</li>
+            <li>Priority development queue</li>
+            <li>Monthly strategy call with your account lead</li>
+            <li>Same-day emergency response</li>
+          </ul>
+          <h4 class="exh">Not included</h4>
+          <ul class="exc">
+            <li>SEO &amp; content marketing</li>
+            <li>Paid ads management</li>
+            <li>Full redesigns / rebuilds (quoted)</li>
+            <li>New custom app development (quoted separately)</li>
+          </ul>
+        </div>
+        <a class="btn" href="#contact">Get started</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= UNIVERSAL ================= -->
+  <div class="universal">
+    <div class="inner">
+      <div class="label">Every plan includes</div>
+      <ul>
+        <li>A dedicated point of contact who knows your site</li>
+        <li>Guaranteed response times, in writing</li>
+        <li>Clearly defined scope. You always know what you&rsquo;re getting</li>
+        <li>Monthly hour tracking, no surprise invoices</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= FINE PRINT ================= -->
+  <section class="fineprint">
+    <h2>How hours &amp; billing work</h2>
+    <div class="rules">
+      <div class="rule">
+        <b>Included hours</b>
+        <p>Hours reset each month and don&rsquo;t roll over. Work beyond your allotment is billed at the <strong>member rate of $95/hr</strong>, always approved by you before we start.</p>
+      </div>
+      <div class="rule">
+        <b>No plan?</b>
+        <p>Emergency work without a plan runs <strong>$150/hr with no guaranteed timeline</strong>. Plan members skip the queue. Prevention is always the cheaper trail.</p>
+      </div>
+      <div class="rule">
+        <b>Billing &amp; commitment</b>
+        <p>Month to month, cancel anytime with 30 days notice. <strong>Prepay annually and get 2 months free.</strong> Scope confirmed with your account manager before kickoff.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= CTA ================= -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Not sure which tier<br>fits your <span class="accent">site?</span></h2>
+      <p>Send us your website URL. We&rsquo;ll run a free health check, flag anything urgent, and point you to the right plan. No pressure, no obligation.</p>
+    </div>
+    <div>
+      <a class="btn" href="mailto:hello@outsidersmedia.com?subject=Website%20Care%20Plan">Request a free site check</a>
+      <div class="mono-note">Reply within 1 business day</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Outsiders Media. All rights reserved.</span>
+    <span>Pricing shown is a starting rate. Final scope and deliverables confirmed with your account manager.</span>
+  </div>
+</footer>
+
+</body>
+</html>
